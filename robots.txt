@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://preequinoccio.github.io/sitemap.xml
