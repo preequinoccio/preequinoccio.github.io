@@ -594,8 +594,14 @@ body.menu-open { overflow: hidden; }
   .toolcard .tc-art { height: 120px; }
   .toolcard .tc-art img { height: 115px; }
   .toolcard .tc-art::before { width: 110px; height: 110px; bottom: 8px; }
-  .gold-in { padding-top: 34px; gap: 14px; }
-  .gold-in img { height: 120px; }
+  .gold-in { grid-template-columns: 1fr 78px; gap: 12px 14px; padding-top: 26px; align-items: end; }
+  .gold-in .txt { grid-column: 1; grid-row: 1; }
+  .gold-in h2 { font-size: 26px; margin-bottom: 6px; }
+  .gold-in p { font-size: 16px; margin: 0; }
+  .gold-in .go { grid-column: 1; grid-row: 2; margin: 0 0 24px; gap: 4px; }
+  .gold-in .go .arw { width: 26px; }
+  .gold-in .go .lb { font-size: 18px; }
+  .gold-in img { order: 0; grid-column: 2; grid-row: 1 / span 2; height: 128px; justify-self: end; align-self: end; }
   .sec { padding: 40px 0; }
   .band { padding: 44px 0; }
   .go { margin-top: 18px; gap: 6px; }
