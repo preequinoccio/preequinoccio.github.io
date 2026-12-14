@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Ruta de Matty · Retos Equinoccio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#0B1F4B; --azul2:#16306e; --dorado:#C8962E; --dorado2:#e8b54c;
+  --blanco:#fff; --crema:#fdf7ea; --verde:#2fa36b; --rojo:#d6453d; --gris:#6b7280;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,#1d3a80 0%,var(--azul) 55%,#07142f 100%);color:var(--azul);min-height:100vh}
+h1,h2,h3,.baloo{font-family:'Baloo 2',system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;padding:8px 4px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:'Baloo 2';font-size:1.25rem;letter-spacing:.5px}
+.brand small{display:block;color:var(--dorado2);font-size:.75rem;letter-spacing:1px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem;color:#fff}
+.pill.gold{background:var(--dorado);border-color:var(--dorado2);color:var(--azul)}
+.card{background:var(--crema);border-radius:22px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{font-family:'Baloo 2';font-weight:700;font-size:1.1rem;border:none;border-radius:14px;padding:12px 22px;cursor:pointer;background:var(--dorado);color:var(--azul);box-shadow:0 4px 0 #8f6a1f;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8f6a1f}
+.btn.azul{background:var(--azul);color:#fff;box-shadow:0 4px 0 #040c20}
+.btn.ghost{background:transparent;color:var(--azul);box-shadow:none;border:2px solid var(--azul)}
+.btn.small{font-size:.9rem;padding:8px 14px}
+.center{text-align:center}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero svg{margin:0 auto}}
+.hero h1{font-size:2.2rem;line-height:1.05;color:var(--azul)}
+.hero h1 span{color:var(--dorado)}
+.hero p{margin:10px 0 16px;color:#334}
+input.txt{font-family:'Nunito';font-size:1.1rem;padding:12px 14px;border-radius:12px;border:2px solid #cbd2e0;width:100%;max-width:360px;outline:none}
+input.txt:focus{border-color:var(--dorado)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){.row{justify-content:center}}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin-top:14px}
+.st{position:relative;background:#fff;border-radius:18px;padding:16px;cursor:pointer;border:3px solid transparent;transition:transform .15s,border-color .15s;box-shadow:0 4px 0 #d9cfb8}
+.st:hover{transform:translateY(-3px);border-color:var(--dorado)}
+.st .ico{font-size:2.1rem}
+.st h3{font-size:1.15rem;margin-top:4px;line-height:1.1}
+.st p{font-size:.85rem;color:var(--gris);margin-top:4px}
+.st .num{position:absolute;top:10px;right:12px;font-family:'Baloo 2';font-weight:800;color:#d9cfb8;font-size:1.4rem}
+.st .stars{margin-top:8px;font-size:1.1rem;letter-spacing:2px}
+.st.done{background:#eef8f1}
+.st .min{display:inline-block;margin-top:6px;font-size:.75rem;background:#eef1f7;padding:2px 8px;border-radius:8px;color:var(--azul2);font-weight:700}
+.bar{height:12px;background:#e4e0d4;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--dorado),var(--dorado2));width:0;transition:width .4s}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gamehead h2{font-size:1.5rem}
+.timer{height:8px;background:#e4e0d4;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.timer>i{display:block;height:100%;background:var(--verde);width:100%}
+.q{font-family:'Baloo 2';font-size:1.6rem;font-weight:700;text-align:center;margin:10px 0 18px;line-height:1.2}
+.q .big{font-size:2.4rem;letter-spacing:3px;display:block}
+.q small{display:block;font-family:'Nunito';font-size:.95rem;font-weight:400;color:var(--gris)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{font-family:'Nunito';font-weight:700;font-size:1.1rem;background:#fff;border:3px solid #d9dff0;border-radius:14px;padding:14px;cursor:pointer;transition:all .12s;color:var(--azul)}
+.opt:hover:not(:disabled){border-color:var(--dorado);transform:translateY(-2px)}
+.opt.ok{background:var(--verde);border-color:var(--verde);color:#fff}
+.opt.bad{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:28px;text-align:center;font-weight:700;margin-top:12px}
+.fb.ok{color:var(--verde)}.fb.bad{color:var(--rojo)}
+.matty-bubble{display:flex;align-items:center;gap:10px;margin-top:10px}
+.bubble{background:#fff;border-radius:16px;padding:10px 14px;border:2px solid #e8dcc0;font-weight:700;position:relative}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
+.letters span{width:46px;height:52px;border-radius:10px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:1.7rem;font-weight:800;box-shadow:0 4px 0 #040c20}
+.ansrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ansrow input{max-width:300px;text-align:center;text-transform:uppercase;font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}
+.mc{aspect-ratio:1/0.8;perspective:600px;cursor:pointer}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.mc.flip .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:800;text-align:center;padding:4px}
+.mc .f{background:var(--azul);color:var(--dorado);font-family:'Baloo 2';font-size:1.8rem;box-shadow:0 4px 0 #040c20}
+.mc .b{background:#fff;border:3px solid var(--dorado);transform:rotateY(180deg);font-size:clamp(.75rem,2.6vw,1.05rem);color:var(--azul)}
+.mc.got .b{background:#e5f6ec;border-color:var(--verde)}
+.result{text-align:center}
+.result .stars{font-size:3rem;letter-spacing:6px;margin:6px 0}
+.result h2{font-size:2rem}
+.cert{background:#fff;border:6px double var(--dorado);border-radius:18px;padding:26px;text-align:center;max-width:640px;margin:0 auto}
+.cert h2{font-size:2rem;color:var(--azul)}
+.cert .name{font-family:'Baloo 2';font-size:2.2rem;color:var(--dorado);font-weight:800;border-bottom:2px solid #eee;display:inline-block;padding:0 20px;margin:8px 0}
+.medal{font-size:4.5rem}
+.foot{color:rgba(255,255,255,.6);text-align:center;font-size:.8rem;padding:16px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.combo{display:inline-block;background:var(--rojo);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:.9rem;margin-left:6px}
+.calcq{font-family:'Baloo 2';font-size:3rem;font-weight:800;text-align:center;margin:10px 0}
+.hidden{display:none!important}
+.logo{height:72px;background:#fff;border-radius:12px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.mattyimg{display:inline-block;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));animation:flota 3s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -6px}}
+#mattyBig{text-align:center}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="logo.webp" alt="Preuniversitario Equinoccio" class="logo"></div>
+    <div class="pills">
+      <span class="pill" id="pName">👤 —</span>
+      <span class="pill" id="pTime">⏱ 00:00</span>
+      <span class="pill gold" id="pScore">⭐ 0 pts</span>
+      <button class="pill" id="pSound" style="cursor:pointer">🔊</button>
+    </div>
+  </header>
+
+  <!-- INICIO -->
+  <section class="screen on" id="sInicio">
+    <div class="card">
+      <div class="hero">
+        <div id="mattyBig"></div>
+        <div>
+          <h1>La Ruta de <span>Matty</span></h1>
+          <p>¡Hola! Soy Matty, el quilico del Pre Equinoccio. Te reto a recorrer <b>8 estaciones</b> de ingenio: palabras, números, lógica, memoria y refranes. Son unos <b>30 minutos</b> de pura diversión. Gana estrellas ⭐, haz combos 🔥 y llévate tu certificado al final.</p>
+          <div class="row">
+            <input class="txt" id="inName" maxlength="24" placeholder="Escribe tu nombre" autocomplete="off">
+            <button class="btn" id="btnStart">¡Despegar! 🚀</button>
+          </div>
+          <p id="resumeNote" class="hidden" style="margin-top:10px;font-size:.9rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section class="screen" id="sMapa">
+    <div class="card">
+      <div class="gamehead">
+        <div>
+          <h2>🗺️ Mapa de la aventura</h2>
+          <p style="color:var(--gris)">Elige una estación. Puedes repetirlas para mejorar tu puntaje.</p>
+        </div>
+        <div class="row">
+          <button class="btn small ghost" id="btnNew">Nuevo jugador</button>
+          <button class="btn small azul" id="btnFinish">Terminar 🏁</button>
+        </div>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+      <p style="font-size:.85rem;color:var(--gris);margin-top:6px" id="progTxt"></p>
+      <div class="map" id="map"></div>
+    </div>
+  </section>
+
+  <!-- JUEGO -->
+  <section class="screen" id="sJuego">
+    <div class="card" id="game"></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="sFinal">
+    <div class="card" id="finalBox"></div>
+  </section>
+
+  <div class="foot">Preuniversitario Equinoccio · Calderón, Quito · "Más preguntas, más posibilidades"</div>
+</div>
+
+<script>
+/* ================= Utilidades ================= */
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+
+/* ================= Matty (quilico) ================= */
+function matty(size = 180, mood = 'feliz') {
+  const st = mood === 'triste' ? 'filter:grayscale(.5);transform:rotate(-6deg);' : '';
+  return `<img src="matty.webp" alt="Matty, el quilico de Equinoccio" class="mattyimg" style="height:${size}px;${st}">`;
+}
+$('#mattyBig').innerHTML = matty(260);
+
+/* ================= Sonido ================= */
+let soundOn = true, actx = null;
+function beep(type) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = type === 'ok' ? [[660,.08],[880,.12]] : type === 'bad' ? [[220,.18]] : [[523,.1],[659,.1],[784,.1],[1046,.25]];
+    let t = actx.currentTime;
+    seq.forEach(([f, d]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type === 'bad' ? 'sawtooth' : 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d); t += d;
+    });
+  } catch (e) {}
+}
+$('#pSound').onclick = () => { soundOn = !soundOn; $('#pSound').textContent = soundOn ? '🔊' : '🔇'; };
+
+/* ================= Confeti ================= */
+const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], confRAF = null;
+function confetti() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#C8962E', '#e8b54c', '#0B1F4B', '#2fa36b', '#d6453d', '#6f8fbf'];
+  for (let i = 0; i < 140; i++) parts.push({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, s: Math.random() * 8 + 4, c: cols[i % cols.length], r: Math.random() * 6, life: 120 });
+  if (!confRAF) loop();
+  function loop() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.r += .2; p.life--; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
+    parts = parts.filter(p => p.life > 0 && p.y < cv.height + 20);
+    confRAF = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0, 0, cv.width, cv.height), null);
+  }
+}
+
+/* ================= Bancos de preguntas ================= */
+const SINONIMOS = [
+  ['efímero','pasajero',['eterno','fuerte','oscuro']],
+  ['diáfano','claro',['opaco','ruidoso','débil']],
+  ['locuaz','hablador',['callado','veloz','loco']],
+  ['perspicaz','sagaz',['torpe','perezoso','amable']],
+  ['acérrimo','tenaz',['tibio','ácido','lejano']],
+  ['exiguo','escaso',['abundante','extraño','exacto']],
+  ['ufano','orgulloso',['humilde','triste','rápido']],
+  ['pulcro','aseado',['sucio','pobre','lento']],
+  ['inocuo','inofensivo',['dañino','ruidoso','antiguo']],
+  ['vehemente','apasionado',['tranquilo','vehicular','frío']],
+  ['lacónico','breve',['extenso','lácteo','alegre']],
+  ['furtivo','sigiloso',['evidente','furioso','torpe']],
+  ['obsoleto','anticuado',['moderno','obligatorio','solitario']],
+  ['nimio','insignificante',['enorme','nítido','amable']],
+  ['sosegado','tranquilo',['agitado','seco','salado']],
+  ['inefable','indescriptible',['común','incapaz','inútil']],
+  ['mezquino','tacaño',['generoso','mestizo','débil']],
+  ['apacible','sereno',['violento','aplicable','pálido']],
+  ['recóndito','oculto',['visible','redondo','reciente']],
+  ['displicente','indiferente',['entusiasta','disponible','dócil']]
+];
+const INTRUSAS = [
+  [['manzana','pera','uva','zanahoria'],'zanahoria','La zanahoria es una hortaliza; las demás, frutas.'],
+  [['violín','guitarra','arpa','trompeta'],'trompeta','La trompeta es de viento; las demás, de cuerda.'],
+  [['Quito','Lima','Bogotá','Guayaquil'],'Guayaquil','Guayaquil no es capital de un país.'],
+  [['licuadora','microondas','refrigeradora','sofá'],'sofá','El sofá no es un electrodoméstico.'],
+  [['león','tigre','puma','lobo'],'lobo','El lobo no es un felino.'],
+  [['cóndor','colibrí','murciélago','gaviota'],'murciélago','El murciélago es mamífero, no ave.'],
+  [['soneto','oda','novela','elegía'],'novela','La novela es narrativa; las demás, poemas líricos.'],
+  [['sustantivo','verbo','adjetivo','párrafo'],'párrafo','El párrafo no es una categoría gramatical.'],
+  [['triángulo','cuadrado','círculo','pentágono'],'círculo','El círculo no es un polígono.'],
+  [['Mercurio','Venus','Luna','Marte'],'Luna','La Luna es un satélite, no un planeta.'],
+  [['cobre','hierro','oro','madera'],'madera','La madera no es un metal.'],
+  [['alegre','contento','feliz','enojado'],'enojado','"Enojado" no expresa alegría.'],
+  [['lunes','marzo','viernes','domingo'],'marzo','Marzo es un mes; los demás, días.'],
+  [['ballena','delfín','tiburón','foca'],'tiburón','El tiburón es un pez; los demás, mamíferos.'],
+  [['Cervantes','Neruda','Montalvo','Picasso'],'Picasso','Picasso fue pintor; los demás, escritores.'],
+  [['2','3','5','9'],'9','El 9 no es número primo.'],
+  [['litro','metro','kilómetro','centímetro'],'litro','El litro mide volumen; los demás, longitud.'],
+  [['nariz','oreja','ojo','rodilla'],'rodilla','La rodilla no está en la cabeza.'],
+  [['pino','ciprés','eucalipto','rosa'],'rosa','La rosa no es un árbol.'],
+  [['Cotopaxi','Chimborazo','Tungurahua','Amazonas'],'Amazonas','El Amazonas es un río; los demás, volcanes.']
+];
+const ANAGRAMAS = [
+  ['UNIVERSIDAD','Donde estudiarás tu carrera'],['LAPICERO','Sirve para escribir con tinta'],['CUADERNO','Ahí tomas apuntes'],
+  ['VOLCAN','El Cotopaxi es uno'],['QUILICO','Matty es uno de estos'],['ECUADOR','Nuestro país'],['EQUINOCCIO','Tu preuniversitario'],
+  ['MATEMATICA','La ciencia de los números'],['BIBLIOTECA','Lugar lleno de libros'],['PIZARRA','El profe escribe en ella'],
+  ['EXAMEN','Prueba de conocimientos'],['CHOCLO','Maíz tierno, ¡riquísimo con queso!'],['COMPUTADORA','Máquina para programar'],
+  ['DICCIONARIO','Libro de significados'],['PLANETA','La Tierra es uno'],['MARIPOSA','Insecto de alas coloridas'],
+  ['ESTUDIANTE','¡Eres tú!'],['CALDERON','Parroquia del norte de Quito'],['GUAGUA','En Ecuador, un bebé'],['SINONIMO','Palabra de significado parecido']
+];
+const SERIES = [
+  ['2, 4, 8, 16, …',32],['3, 6, 9, 12, …',15],['1, 4, 9, 16, 25, …',36],['1, 1, 2, 3, 5, 8, …',13],
+  ['100, 90, 81, 73, …',66],['2, 5, 11, 23, …',47],['1, 3, 7, 15, …',31],['81, 27, 9, 3, …',1],
+  ['2, 3, 5, 7, 11, …',13],['4, 7, 12, 19, 28, …',39],['1, 8, 27, 64, …',125],['10, 8, 11, 7, 12, …',6],
+  ['1, 2, 6, 24, …',120],['3, 4, 7, 11, 18, …',29],['0, 3, 8, 15, 24, …',35],['6, 12, 10, 20, 18, …',36],
+  ['1, 2, 4, 7, 11, …',16],['200, 100, 50, 25, …',12.5],['2, 6, 12, 20, 30, …',42],['5, 9, 17, 33, …',65]
+];
+const LOGICA = [
+  ['¿Qué sigue? 🔴🔵🔴🔵🔴 …','🔵',['🔴','🟢','🟡']],
+  ['¿Qué sigue? 🌑🌒🌓🌔 …','🌕',['🌑','🌘','🌗']],
+  ['¿Qué sigue? ▲ ■ ● ▲ ■ …','●',['▲','■','◆']],
+  ['¿Qué sigue? 🍎🍎🍌🍎🍎🍌🍎🍎 …','🍌',['🍎','🍇','🍐']],
+  ['Todos los quilicos son aves. Matty es un quilico. Entonces…','Matty es un ave',['Matty no es un ave','Todas las aves son quilicos','No se puede saber']],
+  ['Ana es mayor que Luis y Luis es mayor que Pedro. ¿Quién es el menor?','Pedro',['Ana','Luis','No se puede saber']],
+  ['Si hoy es sábado, ¿qué día será dentro de 10 días?','martes',['lunes','miércoles','domingo']],
+  ['Un granjero tiene 15 ovejas y se escapan todas menos 8. ¿Cuántas le quedan?','8',['7','15','0']],
+  ['¿Qué pesa más: 1 kg de plumas o 1 kg de hierro?','Pesan lo mismo',['El hierro','Las plumas','Depende del viento']],
+  ['El papá de María tiene 5 hijas: Lala, Lele, Lili, Lolo y…','María',['Lulu','Lula','Lalo']],
+  ['3 gatos cazan 3 ratones en 3 minutos. ¿Cuántos gatos cazan 100 ratones en 100 minutos?','3',['100','33','300']],
+  ['¿Cuántos meses del año tienen 28 días?','12',['1','2','6']],
+  ['En una carrera adelantas al que va segundo. ¿En qué lugar quedas?','Segundo',['Primero','Tercero','Último']],
+  ['A, C, E, G, …','I',['H','J','K']],
+  ['Z, X, V, T, …','R',['S','Q','U']],
+  ['Mano es a guante como pie es a…','zapato',['rodilla','sombrero','dedo']],
+  ['Un ladrillo pesa 1 kg más medio ladrillo. ¿Cuánto pesa el ladrillo?','2 kg',['1,5 kg','1 kg','3 kg']],
+  ['A las 3:00 en punto, ¿qué ángulo forman las agujas del reloj?','90°',['45°','180°','30°']],
+  ['Hay 3 manzanas y tú tomas 2. ¿Cuántas manzanas tienes tú?','2',['1','3','5']],
+  ['En un dado normal, ¿qué número está en la cara opuesta al 6?','1',['2','3','5']]
+];
+const REFRANES = [
+  ['Camarón que se duerme…','se lo lleva la corriente'],['A quien madruga…','Dios lo ayuda'],['Más vale tarde…','que nunca'],
+  ['No por mucho madrugar…','amanece más temprano'],['Perro que ladra…','no muerde'],['En boca cerrada…','no entran moscas'],
+  ['Dime con quién andas…','y te diré quién eres'],['Ojos que no ven…','corazón que no siente'],['Al mal tiempo…','buena cara'],
+  ['Más vale pájaro en mano…','que cien volando'],['El que mucho abarca…','poco aprieta'],['A caballo regalado…','no se le mira el diente'],
+  ['Del dicho al hecho…','hay mucho trecho'],['Agua que no has de beber…','déjala correr'],['Quien siembra vientos…','recoge tempestades'],
+  ['Cuando el río suena…','piedras trae']
+];
+const ANTONIMOS = [
+  ['alto','bajo'],['frío','caliente'],['valiente','cobarde'],['generoso','tacaño'],['efímero','eterno'],['abundante','escaso'],
+  ['diurno','nocturno'],['ascender','descender'],['verdad','mentira'],['rápido','lento'],['alegre','triste'],['claro','oscuro'],
+  ['éxito','fracaso'],['amigo','enemigo'],['antiguo','moderno'],['locuaz','callado']
+];
+
+/* Convierte bancos a preguntas de opción múltiple */
+function seriesOpts(ans) {
+  const offs = shuffle([-4,-3,-2,-1,1,2,3,4,6]); const s = new Set([ans]); const out = [];
+  for (const o of offs) { const v = +(ans + o).toFixed(1); if (v >= 0 && !s.has(v)) { s.add(v); out.push(v); } if (out.length === 3) break; }
+  return out;
+}
+const STATIONS = [
+  { id:'sin', ico:'⚡', name:'Sinónimos relámpago', desc:'Encuentra la palabra de significado parecido.', min:'3 min', type:'mcq', n:10, t:15,
+    build:() => pick(SINONIMOS,10).map(([w,a,d]) => ({ q:`<small>¿Cuál es el sinónimo de…?</small><span class="big">${w.toUpperCase()}</span>`, a, opts:shuffle([a,...d]) })) },
+  { id:'int', ico:'🕵️', name:'La palabra intrusa', desc:'Descubre la que no pertenece al grupo.', min:'4 min', type:'mcq', n:10, t:18,
+    build:() => pick(INTRUSAS,10).map(([o,a,e]) => ({ q:'<small>¿Cuál no pertenece al grupo?</small>🔎', a, opts:shuffle(o), exp:e })) },
+  { id:'ana', ico:'🔤', name:'Anagramas locos', desc:'Ordena las letras y descubre la palabra.', min:'5 min', type:'ana', n:8 },
+  { id:'ser', ico:'🔢', name:'Series misteriosas', desc:'¿Qué número sigue en la serie?', min:'4 min', type:'mcq', n:10, t:25,
+    build:() => pick(SERIES,10).map(([s,a]) => ({ q:`<small>¿Qué número sigue?</small>${s}`, a:String(a).replace('.',','), opts:shuffle([a,...seriesOpts(a)]).map(x=>String(x).replace('.',',')) })) },
+  { id:'log', ico:'🧩', name:'Acertijos y patrones', desc:'Piensa con lógica… ¡y cuidado con las trampas!', min:'5 min', type:'mcq', n:10, t:25,
+    build:() => pick(LOGICA,10).map(([q,a,d]) => ({ q, a, opts:shuffle([a,...d]) })) },
+  { id:'cal', ico:'🧮', name:'Cálculo veloz', desc:'90 segundos: ¿cuántas operaciones resuelves?', min:'2 min', type:'calc' },
+  { id:'mem', ico:'🃏', name:'Memorama de antónimos', desc:'Voltea cartas y une cada palabra con su opuesto.', min:'4 min', type:'mem' },
+  { id:'ref', ico:'📜', name:'Completa el refrán', desc:'La sabiduría popular pone a prueba tu memoria.', min:'3 min', type:'mcq', n:10, t:15,
+    build:() => pick(REFRANES,10).map(([q,a]) => ({ q:`<small>Completa el refrán:</small>“${q}”`, a, opts:shuffle([a,...pick(REFRANES.filter(r=>r[1]!==a).map(r=>r[1]),3)]) })) }
+];
+
+/* ================= Estado ================= */
+let S = store.get('rutaMatty') || null;
+function save(){ store.set('rutaMatty', S); }
+function total(){ return S ? Object.values(S.done).reduce((t, d) => t + d.score, 0) : 0; }
+function starsOf(id){ return S && S.done[id] ? S.done[id].stars : 0; }
+function updateHUD(){
+  $('#pName').textContent = '👤 ' + (S ? S.name : '—');
+  $('#pScore').textContent = '⭐ ' + total().toLocaleString('es-EC') + ' pts';
+}
+let clock = null;
+function startClock(){
+  clearInterval(clock);
+  clock = setInterval(() => { if (!S) return; const sec = Math.floor((Date.now() - S.start) / 1000); $('#pTime').textContent = '⏱ ' + fmt(sec); }, 1000);
+}
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo({top:0,behavior:'smooth'}); }
+
+if (S) { const n = $('#resumeNote'); n.classList.remove('hidden'); n.innerHTML = `Hay una partida guardada de <b>${S.name}</b>. <a href="#" id="lnkResume">Continuar</a>`; $('#inName').value = S.name;
+  setTimeout(() => $('#lnkResume').onclick = e => { e.preventDefault(); updateHUD(); startClock(); renderMap(); show('sMapa'); }); }
+
+$('#btnStart').onclick = () => {
+  const name = $('#inName').value.trim();
+  if (!name) { $('#inName').classList.add('shake'); setTimeout(() => $('#inName').classList.remove('shake'), 400); $('#inName').focus(); return; }
+  if (!S || S.name !== name) S = { name, start: Date.now(), done: {} };
+  save(); updateHUD(); startClock(); renderMap(); show('sMapa');
+};
+$('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnStart').click(); });
+$('#btnNew').onclick = () => { store.del('rutaMatty'); S = null; $('#inName').value = ''; $('#resumeNote').classList.add('hidden'); updateHUD(); $('#pTime').textContent = '⏱ 00:00'; show('sInicio'); };
+$('#btnFinish').onclick = () => renderFinal();
+
+function renderMap(){
+  const m = $('#map'); m.innerHTML = '';
+  STATIONS.forEach((st, i) => {
+    const d = S.done[st.id];
+    const el = document.createElement('div'); el.className = 'st' + (d ? ' done' : '');
+    el.innerHTML = `<span class="num">${i + 1}</span><div class="ico">${st.ico}</div><h3>${st.name}</h3><p>${st.desc}</p>
+      <span class="min">≈ ${st.min}</span>
+      <div class="stars">${d ? '⭐'.repeat(d.stars) + '☆'.repeat(3 - d.stars) + ` <small style="font-size:.8rem;color:#6b7280">${d.score} pts</small>` : '☆☆☆'}</div>`;
+    el.onclick = () => startStation(st);
+    m.appendChild(el);
+  });
+  const done = Object.keys(S.done).length;
+  $('#progBar').style.width = (done / STATIONS.length * 100) + '%';
+  $('#progTxt').textContent = `${done} de ${STATIONS.length} estaciones completadas · ${STATIONS.reduce((t, s) => t + starsOf(s.id), 0)} de 24 estrellas`;
+  updateHUD();
+}
+
+/* ================= Motores de juego ================= */
+let qTimer = null;
+function stopTimers(){ clearInterval(qTimer); qTimer = null; }
+function head(st, info){
+  return `<div class="gamehead"><h2>${st.ico} ${st.name}</h2><div class="row"><span class="pill gold" id="gScore">0 pts</span><span class="pill" style="background:#0B1F4B" id="gInfo">${info}</span><button class="btn small ghost" id="gExit">✕ Salir</button></div></div>`;
+}
+function bindExit(){ $('#gExit').onclick = () => { stopTimers(); renderMap(); show('sMapa'); }; }
+const CHEERS = ['¡Genial!','¡Eso es!','¡Crack!','¡Bien pensado!','¡Matty está orgulloso!','¡Imparable!','¡Excelente!'];
+const OOPS = ['¡Casi!','Sigue intentando','¡Tú puedes!','La próxima es tuya'];
+
+function startStation(st){
+  stopTimers(); show('sJuego');
+  if (st.type === 'mcq') runMCQ(st);
+  else if (st.type === 'ana') runAna(st);
+  else if (st.type === 'calc') runCalc(st);
+  else if (st.type === 'mem') runMem(st);
+}
+
+function runMCQ(st){
+  const items = st.build(); let i = 0, score = 0, ok = 0, combo = 0;
+  const g = $('#game');
+  function next(){
+    stopTimers();
+    if (i >= items.length) return finish(st, score, ok, items.length);
+    const it = items[i];
+    g.innerHTML = head(st, `${i + 1}/${items.length}`) + `<div class="timer"><i id="tb"></i></div>
+      <div class="q">${it.q}</div><div class="opts">${it.opts.map(o => `<button class="opt">${o}</button>`).join('')}</div>
+      <div class="fb" id="fb">${combo >= 2 ? `<span class="combo">🔥 Combo x${combo}</span>` : ''}</div>`;
+    $('#gScore').textContent = score + ' pts'; bindExit();
+    let left = st.t * 10; const tb = $('#tb');
+    qTimer = setInterval(() => { left--; tb.style.width = (left / (st.t * 10) * 100) + '%'; tb.style.background = left < st.t * 3 ? '#d6453d' : '#2fa36b'; if (left <= 0) answer(null); }, 100);
+    g.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
+    function answer(btn){
+      stopTimers();
+      const btns = g.querySelectorAll('.opt'); btns.forEach(b => b.disabled = true);
+      const right = [...btns].find(b => b.textContent === it.a); if (right) right.classList.add('ok');
+      const fb = $('#fb');
+      if (btn && btn.textContent === it.a) {
+        ok++; combo++; const pts = 100 + Math.round(left / (st.t * 10) * 50) + (combo >= 3 ? 25 : 0); score += pts;
+        fb.className = 'fb ok'; fb.innerHTML = `${CHEERS[Math.floor(Math.random() * CHEERS.length)]} +${pts}` + (combo >= 3 ? ` <span class="combo">🔥 x${combo}</span>` : ''); beep('ok');
+      } else {
+        combo = 0; if (btn) btn.classList.add('bad');
+        fb.className = 'fb bad'; fb.innerHTML = (btn ? OOPS[Math.floor(Math.random() * OOPS.length)] : '⏰ ¡Se acabó el tiempo!') + ` Era: <b>${it.a}</b>`; beep('bad');
+      }
+      if (it.exp) fb.innerHTML += `<div style="color:#6b7280;font-weight:400;margin-top:4px">💡 ${it.exp}</div>`;
+      $('#gScore').textContent = score + ' pts';
+      i++; setTimeout(next, it.exp ? 2300 : 1500);
+    }
+  }
+  next();
+}
+
+function runAna(st){
+  const items = pick(ANAGRAMAS, st.n); let i = 0, score = 0, ok = 0; const g = $('#game');
+  function scramble(w){ let s; do { s = shuffle(w.split('')).join(''); } while (s === w && w.length > 1); return s; }
+  function next(){
+    if (i >= items.length) return finish(st, score, ok, items.length);
+    const [w, hint] = items[i]; let tries = 0, hinted = false;
+    g.innerHTML = head(st, `${i + 1}/${items.length}`) + `
+      <div class="q"><small>Ordena las letras 👇</small></div>
+      <div class="letters">${scramble(w).split('').map(c => `<span>${c}</span>`).join('')}</div>
+      <div class="ansrow"><input class="txt" id="ansIn" placeholder="Tu respuesta" autocomplete="off" autocapitalize="characters"><button class="btn" id="ansOk">Comprobar</button></div>
+      <div class="row" style="justify-content:center;margin-top:12px"><button class="btn small ghost" id="hintB">💡 Pista (−40)</button><button class="btn small ghost" id="mixB">🔀 Mezclar</button><button class="btn small ghost" id="skipB">Saltar ⏭</button></div>
+      <div class="fb" id="fb"></div>`;
+    $('#gScore').textContent = score + ' pts'; bindExit();
+    const inp = $('#ansIn'); inp.focus();
+    $('#mixB').onclick = () => { g.querySelector('.letters').innerHTML = scramble(w).split('').map(c => `<span>${c}</span>`).join(''); };
+    $('#hintB').onclick = () => { hinted = true; $('#fb').className = 'fb'; $('#fb').innerHTML = `💡 ${hint} · Empieza con <b>${w[0]}</b>`; };
+    $('#skipB').onclick = () => { $('#skipB').disabled = true; $('#ansOk').disabled = true; $('#fb').className = 'fb bad'; $('#fb').innerHTML = `Era: <b>${w}</b>`; beep('bad'); i++; setTimeout(next, 1500); };
+    const check = () => {
+      if (norm(inp.value) === norm(w)) {
+        const pts = Math.max(60, 160 - tries * 30 - (hinted ? 40 : 0)); score += pts; ok++;
+        $('#fb').className = 'fb ok'; $('#fb').innerHTML = `${CHEERS[Math.floor(Math.random() * CHEERS.length)]} +${pts}`; beep('ok');
+        inp.disabled = true; $('#ansOk').disabled = true; i++; setTimeout(next, 1300);
+      } else {
+        tries++; inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); beep('bad');
+        $('#fb').className = 'fb bad'; $('#fb').textContent = tries >= 3 ? 'Usa la pista o salta 😉' : 'Mmm… no es esa. ¡Otra vez!';
+      }
+    };
+    $('#ansOk').onclick = check; inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  }
+  next();
+}
+
+function runCalc(st){
+  const g = $('#game'); let score = 0, ok = 0, n = 0, left = 90, cur;
+  g.innerHTML = head(st, '90 s') + `<div class="center"><div class="matty-bubble" style="justify-content:center">${matty(130)}<div class="bubble">Tienes 90 segundos. Escribe el resultado y presiona Enter. ¡Las operaciones se ponen más difíciles!</div></div>
+    <button class="btn" id="goCalc" style="margin-top:16px">¡Empezar! ⏱</button></div>`;
+  bindExit();
+  $('#goCalc').onclick = () => {
+    g.innerHTML = head(st, '90 s') + `<div class="timer"><i id="tb"></i></div><div class="calcq" id="cq"></div>
+      <div class="ansrow"><input class="txt" id="ansIn" inputmode="numeric" placeholder="?" autocomplete="off" style="max-width:200px;font-size:1.6rem"><button class="btn" id="ansOk">OK</button></div><div class="fb" id="fb"></div>`;
+    bindExit(); const inp = $('#ansIn'); inp.focus();
+    const tb = $('#tb');
+    qTimer = setInterval(() => { left--; $('#gInfo').textContent = left + ' s'; tb.style.width = (left / 90 * 100) + '%'; if (left <= 15) tb.style.background = '#d6453d'; if (left <= 0) { stopTimers(); finish(st, score, ok, Math.max(n, 1), true); } }, 1000);
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    function gen(){
+      let a, b, op, ans;
+      const lvl = ok < 5 ? 0 : ok < 12 ? 1 : 2;
+      const ops = lvl === 0 ? ['+','−'] : lvl === 1 ? ['+','−','×'] : ['+','−','×','÷'];
+      op = ops[r(0, ops.length - 1)];
+      if (op === '+') { a = r(lvl ? 12 : 2, lvl ? 89 : 20); b = r(lvl ? 8 : 1, lvl ? 59 : 15); ans = a + b; }
+      if (op === '−') { a = r(lvl ? 30 : 8, lvl ? 120 : 25); b = r(1, a - 1); ans = a - b; }
+      if (op === '×') { a = r(2, lvl === 2 ? 12 : 9); b = r(2, 9); ans = a * b; }
+      if (op === '÷') { b = r(2, 9); ans = r(2, 12); a = b * ans; }
+      cur = { txt: `${a} ${op} ${b}`, ans }; $('#cq').textContent = cur.txt + ' = ?';
+    }
+    function check(){
+      if (inp.value.trim() === '') return;
+      n++;
+      if (parseInt(inp.value, 10) === cur.ans) { ok++; score += 50; $('#fb').className = 'fb ok'; $('#fb').textContent = `✔ +50 · ${ok} correctas`; beep('ok'); }
+      else { $('#fb').className = 'fb bad'; $('#fb').innerHTML = `✘ ${cur.txt} = <b>${cur.ans}</b>`; beep('bad'); inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 400); }
+      $('#gScore').textContent = score + ' pts'; inp.value = ''; inp.focus(); gen();
+    }
+    $('#ansOk').onclick = check; inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+    gen();
+  };
+}
+
+function runMem(st){
+  const g = $('#game'); const pairs = pick(ANTONIMOS, 8);
+  const cards = shuffle(pairs.flatMap((p, k) => [{ t: p[0], k }, { t: p[1], k }]));
+  let open = [], moves = 0, found = 0, lock = false;
+  g.innerHTML = head(st, 'Movimientos: 0') + `<p class="center" style="margin-bottom:12px;color:#6b7280">Une cada palabra con su <b>antónimo</b> (significado opuesto).</p>
+    <div class="memo">${cards.map((c, i) => `<div class="mc" data-i="${i}"><div class="in"><div class="f">?</div><div class="b">${c.t}</div></div></div>`).join('')}</div>`;
+  bindExit();
+  g.querySelectorAll('.mc').forEach(el => el.onclick = () => {
+    const i = +el.dataset.i;
+    if (lock || el.classList.contains('flip')) return;
+    el.classList.add('flip'); open.push([el, cards[i]]);
+    if (open.length === 2) {
+      moves++; $('#gInfo').textContent = 'Movimientos: ' + moves; lock = true;
+      const [[e1, c1], [e2, c2]] = open;
+      if (c1.k === c2.k) { e1.classList.add('got'); e2.classList.add('got'); found++; beep('ok'); open = []; lock = false;
+        if (found === 8) { const sc = Math.max(200, 1200 - Math.max(0, moves - 8) * 45); setTimeout(() => finish(st, sc, 8, 8, false, moves), 700); }
+      } else { beep('bad'); setTimeout(() => { e1.classList.remove('flip'); e2.classList.remove('flip'); open = []; lock = false; }, 900); }
+    }
+  });
+}
+
+function finish(st, score, ok, tot, isCalc, moves){
+  stopTimers();
+  let stars;
+  if (isCalc) stars = ok >= 20 ? 3 : ok >= 12 ? 2 : ok >= 5 ? 1 : 0;
+  else if (moves) stars = moves <= 14 ? 3 : moves <= 20 ? 2 : 1;
+  else { const p = ok / tot; stars = p >= .9 ? 3 : p >= .6 ? 2 : p >= .3 ? 1 : 0; }
+  const prev = S.done[st.id]; const best = !prev || score > prev.score;
+  if (best) S.done[st.id] = { score, stars: Math.max(stars, prev ? prev.stars : 0) };
+  else if (stars > prev.stars) S.done[st.id].stars = stars;
+  save(); updateHUD();
+  if (stars >= 2) { confetti(); beep('win'); }
+  const detail = isCalc ? `Resolviste <b>${ok}</b> operaciones correctas de ${n_or(tot)}.` : moves ? `Lo lograste en <b>${moves}</b> movimientos.` : `Acertaste <b>${ok}</b> de ${tot}.`;
+  const msg = stars === 3 ? '¡Nivel leyenda! 🏆' : stars === 2 ? '¡Muy bien! Vas volando 🦅' : stars === 1 ? '¡Buen intento! Repite y supera tu marca' : '¡No te rindas! Matty cree en ti';
+  const nextSt = STATIONS.find(s => !S.done[s.id]);
+  $('#game').innerHTML = `<div class="result">${matty(170, stars ? 'feliz' : 'triste')}
+    <h2>${msg}</h2><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <p>${detail}</p><p style="font-size:1.3rem;margin-top:6px"><b>${score} puntos</b>${best && prev ? ' · ¡Nuevo récord personal! 🎉' : (!best ? ` · Tu mejor marca: ${prev.score}` : '')}</p>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <button class="btn ghost" id="rAgain">🔁 Repetir</button>
+      ${nextSt ? `<button class="btn" id="rNext">Siguiente: ${nextSt.ico} ${nextSt.name}</button>` : `<button class="btn" id="rEnd">Ver mi certificado 🏅</button>`}
+      <button class="btn azul" id="rMap">🗺️ Mapa</button>
+    </div></div>`;
+  $('#rAgain').onclick = () => startStation(st);
+  $('#rMap').onclick = () => { renderMap(); show('sMapa'); };
+  if (nextSt) $('#rNext').onclick = () => startStation(nextSt); else $('#rEnd').onclick = renderFinal;
+}
+function n_or(t){ return t; }
+
+function renderFinal(){
+  stopTimers();
+  const stars = STATIONS.reduce((t, s) => t + starsOf(s.id), 0);
+  const done = Object.keys(S.done).length;
+  const sec = Math.floor((Date.now() - S.start) / 1000);
+  const medal = stars >= 20 ? ['🥇','Oro','¡Eres una mente brillante!'] : stars >= 13 ? ['🥈','Plata','¡Gran desempeño!'] : stars >= 6 ? ['🥉','Bronce','¡Buen trabajo, sigue entrenando!'] : ['🎖️','Explorador','¡Cada reto te hace más fuerte!'];
+  const fecha = new Date().toLocaleDateString('es-EC', { day:'numeric', month:'long', year:'numeric' });
+  $('#finalBox').innerHTML = `<div class="cert">
+    <img src="logo.webp" alt="Preuniversitario Equinoccio" style="width:200px;max-width:70%">
+    <h2>Certificado de la Ruta de Matty</h2>
+    <p>Se otorga a</p><div class="name">${S.name.replace(/[<>&]/g, '')}</div>
+    <div class="medal">${medal[0]}</div>
+    <h3 class="baloo" style="font-size:1.5rem">Medalla de ${medal[1]}</h3>
+    <p>${medal[2]}</p>
+    <p style="margin-top:10px"><b>${total().toLocaleString('es-EC')}</b> puntos · <b>${stars}</b>/24 ⭐ · ${done}/8 estaciones · ${fmt(sec)} min</p>
+    <div style="display:flex;justify-content:center;margin-top:8px">${matty(140)}</div>
+    <p style="font-size:.85rem;color:#6b7280">${fecha} · “Juntos, aseguremos tu futuro”</p>
+  </div>
+  <p class="center" style="margin-top:12px;color:#6b7280">📸 ¡Toma captura y compártela con tu profe!</p>
+  <div class="row" style="justify-content:center;margin-top:12px">
+    <button class="btn" id="fMap">Seguir jugando 🗺️</button><button class="btn ghost" id="fNew">Nuevo jugador</button>
+  </div>`;
+  show('sFinal'); if (stars >= 6) { confetti(); beep('win'); }
+  $('#fMap').onclick = () => { renderMap(); show('sMapa'); };
+  $('#fNew').onclick = () => $('#btnNew').click();
+}
+updateHUD();
+</script>
+</body>
+</html>

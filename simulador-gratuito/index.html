@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de Admisión Universitaria · Pre Equinoccio</title>
+<meta name="claude:search" content="Simulador en línea de la prueba de admisión universitaria del Preuniversitario Equinoccio. El estudiante se registra con su nombre (y, si quiere, su colegio) y responde 40 preguntas de 8 áreas con temporizador de 35 minutos y mapa de preguntas, como en una plataforma de examen. Al final ve su resultado por área y la explicación de cada respuesta. Diseño azul marino y dorado con la mascota Matty.">
+
+<meta name="description" content="Simulador gratuito de la prueba de admisión universitaria: 40 preguntas de razonamientos y conocimientos en 35 minutos, con resultados por área. Preuniversitario Equinoccio, Calderón, Quito.">
+<meta name="theme-color" content="#0B1F4B">
+<meta property="og:title" content="Simulador de Admisión Universitaria · Pre Equinoccio">
+<meta property="og:description" content="40 preguntas, 8 áreas, 35 minutos. Mide tu nivel antes del examen de admisión.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- ============ INICIO / REGISTRO ============ -->
+<div id="s-inicio" class="screen">
+  <header class="brandbar">
+    <div class="wrap brandbar-in">
+      <img src="assets/logo.png" alt="Preuniversitario Equinoccio" class="brand-logo">
+      <div class="brand-tag">Simulador de admisión universitaria</div>
+    </div>
+  </header>
+
+  <main class="wrap inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Gratuito · Ritmo de la prueba real</p>
+        <h1>Mide tu nivel antes del examen de admisión</h1>
+        <p class="lead">Una evaluación de razonamientos y conocimientos con el formato de las plataformas oficiales: marcador de preguntas, temporizador y resultados por área al terminar.</p>
+        <ul class="facts">
+          <li><b>40</b><span>preguntas</span></li>
+          <li><b>8</b><span>áreas</span></li>
+          <li><b>35</b><span>minutos</span></li>
+          <li><b>240</b><span>en el banco</span></li>
+        </ul>
+        <div class="matty-say">
+          <img src="assets/matty.jpg" alt="Matty, mascota del Pre Equinoccio" class="matty-img">
+          <div class="bubble">
+            <b>¡Hola! Soy Matty.</b>
+            Cada intento toma 5 preguntas al azar de cada área, de un banco de 240. ¡Concéntrate!
+          </div>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <div id="resume-box" class="resume hidden"></div>
+        <h2>Datos del estudiante</h2>
+        <form id="form-registro" novalidate>
+          <label class="field">
+            <span>Nombres y apellidos</span>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required placeholder="Ej.: María José Pérez Andrade">
+            <small class="err" id="e-nombre"></small>
+          </label>
+          <label class="field">
+            <span>Colegio o unidad educativa <i class="opc">(opcional)</i></span>
+            <input id="f-colegio" name="colegio" type="text" maxlength="100" placeholder="Ej.: U. E. Calderón">
+            <small class="err" id="e-colegio"></small>
+          </label>
+          <label class="check">
+            <input id="f-acepto" type="checkbox">
+            <span>Acepto que mis datos y mi resultado se usen para enviarme información del Pre Equinoccio. Si soy menor de edad, cuento con la autorización de mi representante.</span>
+          </label>
+          <small class="err" id="e-acepto"></small>
+          <button class="btn btn-primary btn-block" type="submit">Continuar</button>
+        </form>
+        <div id="historial" class="historial hidden"></div>
+      </div>
+    </section>
+
+    <section class="areas-strip">
+      <h3>Áreas evaluadas · 5 preguntas de cada una</h3>
+      <div class="areas-list" id="areas-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <b>Preuniversitario Equinoccio</b> · Juntos, aseguremos tu futuro<br>
+      Plaza Apolo, tercer piso · Cuatro Esquinas, Calderón, Quito
+    </div>
+  </footer>
+</div>
+
+<!-- ============ EXAMEN ============ -->
+<div id="s-examen" class="screen hidden">
+  <header class="exam-top">
+    <div class="exam-top-in">
+      <div class="exam-brand">
+        <span class="emblem"><img src="assets/emblema.png" alt=""></span>
+        <span class="exam-brand-txt"><b>EQUINOCCIO</b><small>Simulador de admisión</small></span>
+      </div>
+      <div class="counter" aria-live="polite">
+        <span class="counter-lbl">Pregunta</span>
+        <span class="counter-num"><b id="c-actual">1</b> / <span id="c-total">40</span></span>
+      </div>
+      <div class="timer" id="timer" role="timer" aria-label="Tiempo restante">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="t-txt">35:00</span>
+      </div>
+      <button class="btn-map" id="btn-mapa" type="button" aria-controls="panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" fill="currentColor"/></svg>
+        <span>Preguntas</span>
+      </button>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+  </header>
+
+  <div class="student-strip">
+    <div class="exam-wrap">
+      <span id="st-nombre"></span><span class="dotsep">·</span><span id="st-cedula"></span><span class="dotsep hide-sm">·</span><span id="st-colegio" class="hide-sm"></span>
+      <span class="answered-count"><b id="st-resp">0</b> de 40 respondidas</span>
+    </div>
+  </div>
+
+  <div class="exam-wrap exam-body">
+    <main class="q-col">
+      <article class="card qcard" id="qcard" aria-live="polite"></article>
+      <nav class="q-nav" aria-label="Navegación">
+        <button class="btn" id="btn-prev" type="button">‹ Anterior</button>
+        <button class="btn btn-flag" id="btn-flag" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Marcar</span>
+        </button>
+        <button class="btn btn-primary" id="btn-next" type="button">Siguiente ›</button>
+      </nav>
+    </main>
+
+    <aside class="panel" id="panel" aria-label="Mapa de preguntas">
+      <div class="panel-head">
+        <h3>Mapa de preguntas</h3>
+        <button class="panel-close" id="panel-close" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <div class="legend">
+        <span><i class="lg lg-ans"></i>Respondida</span>
+        <span><i class="lg lg-empty"></i>Sin responder</span>
+        <span><i class="lg lg-flag"></i>Marcada</span>
+      </div>
+      <div id="mapa" class="mapa"></div>
+      <button class="btn btn-finish btn-block" id="btn-finalizar" type="button">Finalizar evaluación</button>
+    </aside>
+    <div class="scrim hidden" id="scrim"></div>
+  </div>
+</div>
+
+<!-- ============ RESULTADOS ============ -->
+<div id="s-resultado" class="screen hidden">
+  <header class="brandbar">
+    <div class="wrap brandbar-in">
+      <img src="assets/logo.png" alt="Preuniversitario Equinoccio" class="brand-logo">
+      <div class="brand-tag">Resultado del simulador</div>
+    </div>
+  </header>
+  <main class="wrap" id="resultado"></main>
+  <footer class="foot">
+    <div class="wrap">
+      <b>Preuniversitario Equinoccio</b> · Juntos, aseguremos tu futuro<br>
+      Plaza Apolo, tercer piso · Cuatro Esquinas, Calderón, Quito
+    </div>
+  </footer>
+</div>
+
+<!-- ============ REVISIÓN ============ -->
+<div id="s-revision" class="screen hidden">
+  <header class="exam-top">
+    <div class="exam-top-in">
+      <div class="exam-brand">
+        <span class="emblem"><img src="assets/emblema.png" alt=""></span>
+        <span class="exam-brand-txt"><b>EQUINOCCIO</b><small>Revisión de respuestas</small></span>
+      </div>
+      <button class="btn btn-ghost-light" id="btn-volver-res" type="button">‹ Volver al resultado</button>
+    </div>
+  </header>
+  <main class="wrap revision">
+    <div class="filters" id="filtros"></div>
+    <div id="revision-lista"></div>
+  </main>
+</div>
+
+<!-- ============ DIÁLOGO ============ -->
+<div class="overlay hidden" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="dialog">
+    <h3 id="dlg-title"></h3>
+    <div id="dlg-body"></div>
+    <div class="dlg-actions" id="dlg-actions"></div>
+  </div>
+</div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/banco/verbal.js"></script>
+<script src="js/banco/abstracto.js"></script>
+<script src="js/banco/numerico.js"></script>
+<script src="js/banco/fisica.js"></script>
+<script src="js/banco/quimica.js"></script>
+<script src="js/banco/matematicas.js"></script>
+<script src="js/banco/algebra.js"></script>
+<script src="js/banco/geometria.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
