@@ -584,3 +584,28 @@ body.menu-open { overflow: hidden; }
 .pills-links li { padding: 0 0 0 16px; }
 .pills-links a { display: block; padding: 8px 16px 8px 0; color: inherit; text-decoration: none; }
 .pills-links a:hover { text-decoration: underline; }
+
+/* ———————— Celulares: menos espacio vacío, ilustraciones más pequeñas ———————— */
+@media (max-width: 760px) {
+  .split-txt, .split.rev .split-txt { padding: 40px 18px 32px; }
+  .split-art, .split.rev .split-art { min-height: 0; height: 200px; }
+  .split-art img { height: 185px; min-height: 0; }
+  .split-art .compass { width: 115%; bottom: 0; }
+  .toolcard .tc-art { height: 120px; }
+  .toolcard .tc-art img { height: 115px; }
+  .toolcard .tc-art::before { width: 110px; height: 110px; bottom: 8px; }
+  .gold-in { padding-top: 34px; gap: 14px; }
+  .gold-in img { height: 120px; }
+  .sec { padding: 40px 0; }
+  .band { padding: 44px 0; }
+  .go { margin-top: 18px; gap: 6px; }
+  .go .arw { width: 32px; }
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meta div { padding: 10px 12px 10px 0; }
+  .meta dd { font-size: 15.5px; }
+  .ftr-top > div:not(.ftr-brand) { display: none; }
+  .ftr-top { padding-bottom: 22px; }
+  .hero-in { padding-top: 32px; }
+  .hero-art { min-height: 240px; }
+  .hero-art img { height: 240px; }
+}
