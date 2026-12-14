@@ -53,4 +53,4 @@ Puedes agregar más preguntas a cualquier banco; el simulador toma 5 al azar de 
 
 - **Modo prueba** (dirección normal): 35 minutos, sin ver respuestas hasta el final.
 - **Modo repaso**: agrega `?modo=repaso` al final de la dirección
-  (`https://edwiningav-gif.github.io/simulador-gratuito/?modo=repaso`). Sin reloj; al elegir una opción se muestra al instante si es correcta y la explicación. Solo pide el nombre y no envía resultados.
+  (`https://preequinoccio.github.io/simulador-gratuito/?modo=repaso`). Sin reloj; al elegir una opción se muestra al instante si es correcta y la explicación. Solo pide el nombre y no envía resultados.
