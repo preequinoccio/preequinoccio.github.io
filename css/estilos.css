@@ -580,3 +580,7 @@ body.menu-open { overflow: hidden; }
 .basico-precio { margin: 10px 0 10px 12px; border-radius: 14px; border-right: 0 !important; }
 @media (max-width: 900px) { .basico-precio { margin: 8px; } }
 @media (max-width: 480px) { .basico-precio > .ico { display: none; } }
+.pills-links { margin-top: 22px; }
+.pills-links li { padding: 0 0 0 16px; }
+.pills-links a { display: block; padding: 8px 16px 8px 0; color: inherit; text-decoration: none; }
+.pills-links a:hover { text-decoration: underline; }
