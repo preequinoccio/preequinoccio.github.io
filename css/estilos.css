@@ -615,3 +615,8 @@ body.menu-open { overflow: hidden; }
   .hero-art { min-height: 240px; }
   .hero-art img { height: 240px; }
 }
+
+/* Mapa de la sede en el inicio */
+.split-map { position: relative; min-height: 420px; background: var(--bg); }
+.split-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 900px) { .split-map { min-height: 0; height: 300px; order: 2; } }
