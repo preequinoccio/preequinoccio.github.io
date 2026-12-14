@@ -92,7 +92,7 @@
           (g.preguntas ? '<span><i class="d ex"></i>≈ <b>' + Math.ceil(g.preguntas * necesita / 1000 - 1e-9) + '/' + g.preguntas + '</b> correctas</span>' : '') + '</div>';
       }
     }
-    html += '<p><a href="https://edwiningav-gif.github.io/simulador-gratuito/" target="_blank" rel="noopener">Ponte a prueba en el simulador gratuito →</a></p>';
+    html += '<p><a href="https://preequinoccio.github.io/simulador-gratuito/" target="_blank" rel="noopener">Ponte a prueba en el simulador gratuito →</a></p>';
     res.className = 'calc-res' + (alerta ? ' alerta' : '');
     res.innerHTML = html;
     res.hidden = false;
