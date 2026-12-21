@@ -632,7 +632,7 @@ body.menu-open { overflow: hidden; }
 .juego { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--navy); text-decoration: none; box-shadow: 0 4px 14px rgba(11, 31, 75, .1); transition: transform .2s, box-shadow .2s, border-color .2s; }
 .jg-img { display: block; position: relative; overflow: hidden; aspect-ratio: 8 / 5; background: var(--navy); }
 .jg-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
-.jg-nuevo { position: absolute; top: 10px; left: 10px; background: #F2C45F; color: #0B1F4B; font: 800 12.5px var(--fh); padding: 5px 10px; border-radius: 6px; }
+.jg-nuevo { position: absolute; bottom: 10px; left: 10px; background: #F2C45F; color: #0B1F4B; font: 800 12.5px var(--fh); padding: 5px 10px; border-radius: 6px; }
 .jg-txt { display: block; padding: 14px 16px 16px; }
 .jg-txt b { display: block; font: 800 18px/1.25 var(--fh); }
 .jg-txt > span { display: block; margin-top: 5px; font-size: 16px; line-height: 1.4; color: var(--muted); }
