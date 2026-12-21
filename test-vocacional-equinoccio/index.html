@@ -213,6 +213,8 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
 .estado-envio.ok{background:#E6F6EC;color:#13693A}
 .estado-envio.error{background:#FDECEA;color:#9B2C22}
 .estado-envio button{margin-top:.5rem}
+.resultado-cabecera .btn-pdf{margin-top:1rem}
+.nota-pdf{font-size:.9rem;margin:.5rem 0 0;text-align:center;line-height:1.35}
 
 /* Aviso para continuar un test guardado */
 .aviso-continuar{background:var(--dorado-claro);border:2px solid var(--dorado);}
@@ -617,11 +619,11 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         <h3>Sobre tu perfil</h3>
         <p>El test arma automáticamente un perfil de tus intereses y aptitudes. Es solo orientativo: no se usa para tomar decisiones sobre ti (por ejemplo, admisiones o precios).</p>
         <h3>¿Dónde se guardan y por cuánto tiempo?</h3>
-        <p>En una hoja de cálculo de Google de la cuenta del Pre Equinoccio. Google puede guardar la información en servidores fuera del Ecuador. Conservamos tus datos hasta 2 años después de que hagas el test, o menos si pides que los eliminemos. No los vendemos ni los compartimos con otras empresas.</p>
+        <p>En una hoja de cálculo de Google y en el correo de Google del equipo del Pre Equinoccio, donde también llega tu informe en PDF. Google puede guardar la información en servidores fuera del Ecuador. Conservamos tus datos hasta 2 años después de que hagas el test, o menos si pides que los eliminemos. No los vendemos ni los compartimos con otras empresas.</p>
         <h3>Tus derechos</h3>
         <p>Puedes pedir ver, corregir, actualizar o eliminar tus datos, oponerte a su uso, pedir una copia y retirar tu autorización cuando quieras. Escribe a <a href="mailto:ecequinoccioedu@gmail.com">ecequinoccioedu@gmail.com</a> o responde "NO" a cualquiera de nuestros mensajes. Retirar tu autorización no afecta lo que ya se hizo antes. Si no te respondemos, puedes presentar un reclamo ante la Superintendencia de Protección de Datos Personales.</p>
         <h3>Si no das los datos obligatorios</h3>
-        <p>No podremos registrar tu test ni enviarte el informe. Si los escribes mal, el informe no llegará.</p>
+        <p>Sin tu nombre o sin tu autorización no puedes hacer el test. Si falta un celular, igual registramos tus resultados, pero no podremos enviar el informe por WhatsApp a ese número. Si lo escribes mal, el informe no llegará.</p>
       </details>
 
       <div class="campo-check" id="caja-autoriza">
@@ -712,7 +714,7 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
         <p class="globo">¡Terminaste! 🎉 Solo falta un paso para ver tus resultados.</p>
       </div>
       <h1 id="titulo-faltan" tabindex="-1">Completa tus datos</h1>
-      <p>Para registrar tu test y enviarte el informe a ti y a tu representante necesitamos este dato. <strong>Es casi obligatorio</strong>: escríbelo ahora si ya lo tienes.</p>
+      <p>Para enviarte el informe a ti y a tu representante necesitamos este dato. <strong>Es casi obligatorio</strong>: escríbelo ahora si ya lo tienes.</p>
       <form id="form-faltan" novalidate>
         <div class="campo oculto" id="faltan-campo-telefono">
           <label for="faltan-telefono">Tu número de celular *</label>
@@ -730,10 +732,10 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
       </form>
       <button type="button" class="enlace-sin-registro" id="btn-no-conozco">No conozco el número</button>
       <div class="confirmar-sin-registro oculto" id="confirmar-sin-registro" role="alert">
-        <p><strong>¿Seguro?</strong> Si continúas sin el número, <strong>no registraremos tu test</strong> y <strong>ni tú ni tu representante recibirán el informe</strong> por WhatsApp. Podrás ver tus resultados solo en este celular.</p>
+        <p><strong>¿Seguro?</strong> Si continúas sin el número, <strong>no podremos enviar el informe por WhatsApp</strong> a quien le falte. Tus resultados sí le llegarán al Pre Equinoccio, marcados como “sin celular”, y podrás descargarlos aquí en PDF.</p>
         <div class="fila-botones">
           <button type="button" class="boton boton-azul" id="btn-intentar-numero">Mejor escribo el número</button>
-          <button type="button" class="boton boton-borde" id="btn-ver-sin-registro">Ver resultados sin registrar</button>
+          <button type="button" class="boton boton-borde" id="btn-ver-sin-registro">Ver resultados sin el número</button>
         </div>
       </div>
     </div>
@@ -751,6 +753,8 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
       <p class="etiqueta-codigo">Tus intereses más fuertes</p>
       <div class="codigo-holland" id="codigo-holland"></div>
       <p class="nota-empate oculto" id="nota-empate"></p>
+      <button type="button" class="boton boton-dorado boton-bloque btn-pdf">📄 Descargar mis resultados en PDF</button>
+      <p class="nota-pdf oculto" role="status" aria-live="polite"></p>
     </div>
 
     <div class="tarjeta grafico">
@@ -782,7 +786,8 @@ main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
     <div class="tarjeta">
       <div class="estado-envio oculto" id="estado-envio" role="status" aria-live="polite"></div>
       <div class="acciones-resultado">
-        <button type="button" class="boton boton-azul boton-bloque" id="btn-descargar">📄 Descargar mis resultados</button>
+        <button type="button" class="boton boton-azul boton-bloque btn-pdf">📄 Descargar mis resultados en PDF</button>
+        <p class="nota-pdf oculto" role="status" aria-live="polite"></p>
         <a class="boton boton-whatsapp boton-bloque" id="btn-whatsapp" href="#" target="_blank" rel="noopener">💬 Enviar mis resultados a Equinoccio por WhatsApp</a>
         <button type="button" class="boton boton-borde boton-bloque" id="btn-reiniciar">🔄 Volver a hacer el test</button>
       </div>
@@ -1216,7 +1221,8 @@ function estadoInicial() {
     fecha: null,
     idEnvio: null,                // identificador único del resultado (evita filas duplicadas)
     enviado: false,               // true cuando el resultado ya se envió al registro
-    sinRegistro: false            // true si eligió ver resultados sin dar los números
+    sinRegistro: false,           // versión anterior: eligió ver resultados sin que se envíen (se respeta)
+    sinCelular: false             // true si eligió ver resultados aunque falte un número (se envían igual)
   };
 }
 
@@ -1752,7 +1758,7 @@ function faltanTelefonos() {
 }
 
 function terminarTest() {
-  if (faltanTelefonos() && !estado.sinRegistro) mostrarFaltan();
+  if (faltanTelefonos() && !estado.sinRegistro && !estado.sinCelular) mostrarFaltan();
   else mostrarResultados();
 }
 
@@ -1788,6 +1794,8 @@ $("form-faltan").addEventListener("submit", function (ev) {
   d.telefono = tel; d.telefonoRep = rep;
   d.pendTelefono = false; d.pendTelefonoRep = false;
   estado.sinRegistro = false;
+  estado.sinCelular = false;
+  estado.enviado = false;         // se envía otra vez con el número; el registro actualiza la misma fila
   guardar();
   mostrarResultados();
 });
@@ -1810,7 +1818,8 @@ $("btn-intentar-numero").addEventListener("click", function () {
   if (visible) visible.focus();
 });
 $("btn-ver-sin-registro").addEventListener("click", function () {
-  estado.sinRegistro = true;
+  estado.sinRegistro = false;
+  estado.sinCelular = true;
   guardar();
   mostrarResultados();
 });
@@ -1981,6 +1990,8 @@ function mostrarResultados() {
 
   // --- Hoja de impresión ---
   prepararImpresion(r, apt);
+  document.querySelectorAll(".nota-pdf").forEach(function (n) { n.classList.add("oculto"); });
+  cargarJsPDF().catch(function () { /* se reintenta al tocar el botón */ });
 
   mostrarEtapa("resultados");
   guardar();
@@ -2009,11 +2020,19 @@ function pintarEstadoEnvio(tipo) {
   if (tipo === "enviando") caja.textContent = "⏳ Enviando tus resultados al Pre Equinoccio…";
   else if (tipo === "sinregistro") {
     caja.className = "estado-envio error";
-    caja.appendChild(crear("span", "", "📵 Tus resultados no se registraron porque falta un número de celular. Sin él, no podemos enviarte el informe ni a ti ni a tu representante."));
+    caja.appendChild(crear("span", "", "📵 Tus resultados no se registraron porque falta un número de celular. Puedes descargarlos aquí en PDF."));
     const btnReg = crear("button", "boton boton-dorado boton-bloque", "Ya tengo el número: registrar mis resultados");
     btnReg.type = "button";
     btnReg.addEventListener("click", function () { estado.sinRegistro = false; mostrarFaltan(); });
     caja.appendChild(btnReg);
+  }
+  else if (tipo === "okSinCelular") {
+    caja.className = "estado-envio ok";
+    caja.appendChild(crear("span", "", "✅ Tus resultados llegaron al Pre Equinoccio, pero falta un número de celular para enviar el informe por WhatsApp. Descárgalo aquí en PDF."));
+    const btnNum = crear("button", "boton boton-borde boton-bloque", "Ya tengo el número: agregarlo");
+    btnNum.type = "button";
+    btnNum.addEventListener("click", mostrarFaltan);
+    caja.appendChild(btnNum);
   }
   else if (tipo === "ok") caja.textContent = "✅ ¡Listo! Tus resultados llegaron al Pre Equinoccio. Pronto te enviaremos tu informe por WhatsApp a ti y a tu representante.";
   else {
@@ -2031,8 +2050,8 @@ function datosParaRegistro(r, apt) {
     id: estado.idEnvio,
     fecha: estado.fecha,
     nombre: d.nombre,
-    telefono: d.telefono,
-    telefonoRep: d.telefonoRep,
+    telefono: normalizarCelular(d.telefono) || "",
+    telefonoRep: normalizarCelular(d.telefonoRep) || "",
     colegio: d.colegio,
     curso: d.curso,
     autoriza: d.autoriza ? "Sí" : "No",
@@ -2058,8 +2077,12 @@ function datosParaRegistro(r, apt) {
 function enviarResultados(r, apt) {
   const caja = $("estado-envio");
   if (!URL_REGISTRO_RESULTADOS) { caja.classList.add("oculto"); return; }
-  if (faltanTelefonos()) { pintarEstadoEnvio("sinregistro"); return; }
-  if (estado.enviado) { pintarEstadoEnvio("ok"); return; }
+  // Solo se envía si aceptó el aviso de privacidad. Quien antes eligió "sin registrar" tampoco se envía.
+  if (!estado.datos.autoriza || !estado.datos.edad15) { caja.classList.add("oculto"); return; }
+  const falta = faltanTelefonos();
+  if (falta && !estado.sinCelular) { pintarEstadoEnvio("sinregistro"); return; }
+  const listo = falta ? "okSinCelular" : "ok";
+  if (estado.enviado) { pintarEstadoEnvio(listo); return; }
   if (!estado.idEnvio) {
     estado.idEnvio = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
     guardar();
@@ -2075,7 +2098,7 @@ function enviarResultados(r, apt) {
   }).then(function () {
     estado.enviado = true;
     guardar();
-    pintarEstadoEnvio("ok");
+    pintarEstadoEnvio(listo);
   }).catch(function () {
     pintarEstadoEnvio("error");
   });
@@ -2206,7 +2229,190 @@ function prepararImpresion(r, apt) {
   hoja.appendChild(pie);
 }
 
-$("btn-descargar").addEventListener("click", function () { window.print(); });
+/* ---------------------------------------------------------------------
+   DESCARGA DEL INFORME EN PDF
+   Se arma en el celular del estudiante con jsPDF (jspdf.umd.min.js, en esta
+   misma carpeta). Si la librería no carga, se abre la ventana de impresión.
+   --------------------------------------------------------------------- */
+let promesaJsPDF = null;
+function cargarJsPDF() {
+  if (window.jspdf) return Promise.resolve();
+  if (!promesaJsPDF) {
+    promesaJsPDF = new Promise(function (listo, falla) {
+      const sc = document.createElement("script");
+      sc.src = "jspdf.umd.min.js";
+      sc.onload = function () { listo(); };
+      sc.onerror = function () { promesaJsPDF = null; sc.remove(); falla(new Error("jsPDF")); };
+      document.head.appendChild(sc);
+    });
+  }
+  return promesaJsPDF;
+}
+
+/* El logo pasa por un lienzo con fondo blanco para incrustarlo como JPG. */
+function logoParaPdf() {
+  return new Promise(function (listo) {
+    const img = new Image();
+    img.onload = function () {
+      try {
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0);
+        listo({ datos: c.toDataURL("image/jpeg", .9), proporcion: c.height / c.width });
+      } catch (e) { listo(null); }
+    };
+    img.onerror = function () { listo(null); };
+    img.src = (window.IMAGENES && IMAGENES.logo) || "logo.png";
+  });
+}
+
+/* Quita emojis y símbolos que la letra del PDF no puede dibujar. */
+function textoPdf(t) {
+  return String(t || "").normalize("NFC").replace(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function construirPdf(logo) {
+  const r = calcularIntereses(), apt = calcularAptitudes(), d = estado.datos;
+  const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
+  const X = 14, W = 182, AZUL = "#0B1F4B", DORADO = "#C8962E", GRIS = "#4A5570", TINTA = "#1D2740";
+  const letra = function (tam, negrita, color) {
+    doc.setFont("helvetica", negrita ? "bold" : "normal"); doc.setFontSize(tam); doc.setTextColor(color || TINTA);
+  };
+  const lineas = function (t, ancho) { return doc.splitTextToSize(textoPdf(t), ancho); };
+  let y = 12;
+
+  // Encabezado
+  let xTit = X;
+  if (logo) {
+    const alto = 24, ancho = alto / logo.proporcion;
+    doc.addImage(logo.datos, "JPEG", X, y, ancho, alto);
+    xTit = X + ancho + 6;
+  }
+  letra(17, true, AZUL); doc.text("Resultado del Test Vocacional", xTit, y + 11);
+  letra(8.5, false, GRIS); doc.text("Preuniversitario Equinoccio · Intereses (RIASEC de Holland) y aptitudes", xTit, y + 16.5);
+  y += 27;
+  doc.setDrawColor(DORADO); doc.setLineWidth(.9); doc.line(X, y, X + W, y);
+  y += 6;
+
+  // Datos
+  const f = new Date(estado.fecha || Date.now());
+  const fecha = f.toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" });
+  const dato = function (rotulo, valor, x, ancho, yy) {
+    letra(9.5, true, AZUL); doc.text(rotulo, x, yy);
+    const w = doc.getTextWidth(rotulo) + 1.5;
+    letra(9.5, false); const l = lineas(valor || "No indicado", ancho - w); doc.text(l, x + w, yy);
+    return l.length;
+  };
+  const n1 = Math.max(dato("Nombre:", d.nombre, X, 112, y), dato("Curso:", d.curso, X + 118, 64, y));
+  y += n1 * 4.2 + .8;
+  const n2 = Math.max(dato("Colegio:", d.colegio, X, 112, y), dato("Fecha:", fecha, X + 118, 64, y));
+  y += n2 * 4.2 + 1;
+
+  // Código Holland
+  doc.setFillColor(AZUL); doc.roundedRect(X, y, W, 18, 3, 3, "F");
+  letra(8, false, "#CFD8EC"); doc.text("CÓDIGO HOLLAND", X + 5, y + 6);
+  const cod = textoPdf(r.codigoTexto.replace(/-/g, " – "));
+  letra(20, true, "#E2B04D");
+  if (doc.getTextWidth(cod) > 80) doc.setFontSize(14);
+  doc.text(cod, X + 5, y + 14);
+  const xNom = X + 5 + Math.max(doc.getTextWidth(cod), 32) + 8;
+  letra(10.5, true, "#FFFFFF");
+  const nom = lineas(r.codigoNombres, X + W - 5 - xNom);
+  doc.text(nom, xNom, y + 10.4 - (nom.length - 1) * 2.2);
+  y += 25;
+
+  const seccion = function (t) { letra(12, true, AZUL); doc.text(t, X, y); y += 5.5; };
+
+  // Intereses
+  seccion("Intereses por área");
+  r.areas.forEach(function (a) {
+    letra(9.5, true, AZUL); doc.text(a.letra + " · " + AREAS[a.letra].nombre, X, y);
+    doc.setFillColor("#E8EDF7"); doc.roundedRect(X + 34, y - 3.2, 132, 4, 1.5, 1.5, "F");
+    if (a.porcentaje > 0) {
+      const w = 132 * a.porcentaje / 100, rd = Math.min(1.5, w / 2);
+      doc.setFillColor(AREAS[a.letra].color); doc.roundedRect(X + 34, y - 3.2, w, 4, rd, rd, "F");
+    }
+    doc.text(a.porcentaje + " %", X + W, y, { align: "right" });
+    y += 6;
+  });
+  y += 3;
+
+  // Aptitudes
+  seccion("Aptitudes (muestra de 18 ejercicios)");
+  ORDEN_APTITUDES.forEach(function (k, i) {
+    const x = X + i * 61.5;
+    doc.setDrawColor("#D5DCEA"); doc.setLineWidth(.3); doc.rect(x, y - 2, 59, 16);
+    doc.setFillColor(DORADO); doc.rect(x, y - 2, 1.8, 16, "F");
+    letra(9, true, AZUL); doc.text(textoPdf(APTITUDES[k].nombre), x + 5, y + 3);
+    letra(12, true, AZUL); doc.text(apt[k].aciertos + " / " + apt[k].total, x + 5, y + 9.5);
+    letra(8.5, false, GRIS); doc.text("Nivel: " + NOMBRE_NIVEL[apt[k].nivel], x + 22, y + 9.3);
+  });
+  y += 22;
+
+  // Áreas principales (en filas de 3; con empates puede haber más)
+  seccion("Tus áreas principales y carreras sugeridas");
+  y -= 2;
+  for (let i = 0; i < r.principales.length; i += 3) {
+    const cajas = r.principales.slice(i, i + 3).map(function (a) {
+      const info = AREAS[a.letra];
+      letra(8.5, false);
+      const desc = lineas(info.descripcion, 52);
+      const carr = [];
+      info.carreras.forEach(function (c) { lineas(c, 49).forEach(function (l, j) { carr.push({ t: l, punto: j === 0 }); }); });
+      return { a: a, info: info, desc: desc, carr: carr, alto: 12 + desc.length * 3.6 + 2 + carr.length * 3.9 };
+    });
+    const alto = Math.max.apply(null, cajas.map(function (c) { return c.alto; }));
+    if (y + alto > 285) { doc.addPage(); y = 16; }
+    cajas.forEach(function (c, j) {
+      const x = X + j * 61.5;
+      doc.setDrawColor("#D5DCEA"); doc.setLineWidth(.3); doc.rect(x, y, 59, alto);
+      doc.setFillColor(c.info.color); doc.rect(x, y, 59, 2.2, "F");
+      letra(10.5, true, AZUL); doc.text(c.a.letra + " · " + c.info.nombre + " (" + c.a.porcentaje + " %)", x + 3.5, y + 7.5);
+      let yy = y + 12;
+      letra(8.5, false); c.desc.forEach(function (l) { doc.text(l, x + 3.5, yy); yy += 3.6; });
+      yy += 2;
+      c.carr.forEach(function (l) { if (l.punto) doc.text("•", x + 3.5, yy); doc.text(l.t, x + 6.2, yy); yy += 3.9; });
+    });
+    y += alto + 4;
+  }
+
+  // Aviso y pie
+  if (y + 24 > 290) { doc.addPage(); y = 16; }
+  letra(8.5, true);
+  const aviso = lineas("Este test es orientativo y no reemplaza una evaluación vocacional completa con un profesional. En el Pre Equinoccio te acompañamos con nuestra OVP + IA. “Juntos, aseguremos tu futuro”.", 172);
+  doc.setFillColor(DORADO); doc.rect(X, y, 1.6, aviso.length * 3.8 + 2, "F");
+  doc.text(aviso, X + 5, y + 4);
+  y += aviso.length * 3.8 + 6;
+  doc.setDrawColor("#D5DCEA"); doc.line(X, y, X + W, y);
+  letra(7.5, false, GRIS);
+  doc.text("Preuniversitario Equinoccio · Cacha XV N5-174 y Capitán Geovanny Calles, Plaza Apolo, tercer piso, Cuatro Esquinas, Calderón, Quito", 105, y + 4, { align: "center" });
+  doc.text("Instagram @preuequinoccio2026 · TikTok @pre.equinoccio · ecequinoccioedu@gmail.com", 105, y + 7.6, { align: "center" });
+  return doc;
+}
+
+function notaPdf(texto) {
+  document.querySelectorAll(".nota-pdf").forEach(function (n) { n.textContent = texto; n.classList.remove("oculto"); });
+}
+
+function descargarPdf() {
+  const botones = document.querySelectorAll(".btn-pdf");
+  botones.forEach(function (b) { b.disabled = true; });
+  notaPdf("⏳ Preparando tu PDF…");
+  return cargarJsPDF().then(logoParaPdf).then(function (logo) {
+    const nombre = textoPdf(estado.datos.nombre).replace(/[\\/:*?"<>|.]/g, " ").replace(/\s+/g, " ").trim();
+    construirPdf(logo).save("Test Vocacional" + (nombre ? " - " + nombre : "") + ".pdf");
+    notaPdf("📥 Busca el PDF en tus Descargas. ¿No se descargó? Si abriste el test desde Instagram, TikTok o Facebook, ábrelo en Chrome o Safari.");
+  }).catch(function (e) {
+    console.error(e);
+    notaPdf("En la ventana que se abre, elige “Guardar como PDF”.");
+    window.print();
+  }).then(function () {
+    botones.forEach(function (b) { b.disabled = false; });
+  });
+}
+document.querySelectorAll(".btn-pdf").forEach(function (b) { b.addEventListener("click", descargarPdf); });
 
 $("btn-reiniciar").addEventListener("click", function () {
   if (!window.confirm("¿Seguro que quieres volver a hacer el test? Se borrarán tus respuestas guardadas.")) return;
