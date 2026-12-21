@@ -8,6 +8,9 @@
       de WhatsApp para mandar el informe al estudiante y a su representante.
       El correo lleva adjunto el informe del estudiante en PDF.
 
+   Si falta un celular, el resultado llega igual, marcado "SIN CELULAR". Si después
+   el estudiante agrega el número, se completa la misma fila y llega otro correo.
+
    Protección de datos (LOPDP):
    - "Promociones estudiante" = lo que marcó el estudiante en la casilla opcional.
      Solo a quienes dicen "Sí" se les puede invitar a simuladores u ofrecer cursos.
@@ -51,19 +54,25 @@ function doPost(e) {
     if (error) return salida({ ok: false, error: error });
 
     const hoja = obtenerHoja();
-    if (yaRegistrado(hoja, d.id)) return salida({ ok: true, duplicado: true });
+    d.telefono = d.telefono || "";
+    d.telefonoRep = d.telefonoRep || "";
+
+    const previa = filaRegistrada(hoja, d.id);
+    if (previa) {
+      // Ya estaba registrado: solo se completan los celulares que faltaban
+      const antes = hoja.getRange(previa, 3, 1, 2).getDisplayValues()[0];
+      const agrega = (!antes[0] && d.telefono) || (!antes[1] && d.telefonoRep);
+      if (!agrega) return salida({ ok: true, duplicado: true });
+      d.telefono = antes[0] || d.telefono;
+      d.telefonoRep = antes[1] || d.telefonoRep;
+      escribirCelulares(hoja, previa, d);
+      enviarCorreo(d, true);
+      return salida({ ok: true, actualizado: true });
+    }
 
     hoja.appendRow(construirFila(d));
-    const fila = hoja.getLastRow();
-    // Celulares como texto (para no perder el 0 inicial) y enlaces de WhatsApp
-    hoja.getRange(fila, 3, 1, 2).setNumberFormat("@").setValues([[d.telefono, d.telefonoRep]]);
-    const colWa = ENCABEZADOS.indexOf("WhatsApp estudiante") + 1;
-    hoja.getRange(fila, colWa, 1, 2).setRichTextValues([[
-      textoConEnlace("Enviar informe", enlaceWhatsApp(d.telefono, mensajeInforme(d, false))),
-      textoConEnlace("Enviar informe", enlaceWhatsApp(d.telefonoRep, mensajeInforme(d, true)))
-    ]]);
-
-    enviarCorreo(d);
+    escribirCelulares(hoja, hoja.getLastRow(), d);
+    enviarCorreo(d, false);
     return salida({ ok: true });
   } catch (err) {
     console.error(err);
@@ -71,6 +80,18 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* Celulares como texto (para no perder el 0 inicial) y enlaces de WhatsApp. */
+function escribirCelulares(hoja, fila, d) {
+  hoja.getRange(fila, 3, 1, 2).setNumberFormat("@").setValues([[d.telefono, d.telefonoRep]]);
+  const enlace = function (celular, paraRep) {
+    return celular
+      ? textoConEnlace("Enviar informe", enlaceWhatsApp(celular, mensajeInforme(d, paraRep)))
+      : SpreadsheetApp.newRichTextValue().setText("Sin celular").build();
+  };
+  const colWa = ENCABEZADOS.indexOf("WhatsApp estudiante") + 1;
+  hoja.getRange(fila, colWa, 1, 2).setRichTextValues([[enlace(d.telefono, false), enlace(d.telefonoRep, true)]]);
 }
 
 /* Para comprobar que el enlace funciona desde el navegador. */
@@ -196,8 +217,9 @@ function validar(d) {
   if (!d || typeof d !== "object") return "sin datos";
   if (!d.id || String(d.id).length > 40) return "id";
   if (!d.nombre || String(d.nombre).trim().length < 3) return "nombre";
-  if (!/^09\d{8}$/.test(d.telefono)) return "telefono";
-  if (!/^09\d{8}$/.test(d.telefonoRep)) return "telefonoRep";
+  // Los celulares pueden faltar, pero si vienen deben ser válidos
+  if (d.telefono && !/^09\d{8}$/.test(d.telefono)) return "telefono";
+  if (d.telefonoRep && !/^09\d{8}$/.test(d.telefonoRep)) return "telefonoRep";
   if (d.autoriza !== "Sí") return "sin autorización";
   if (d.edad15 !== "Sí") return "sin declaración de edad";
   return "";
@@ -218,11 +240,13 @@ function obtenerHoja() {
   return hoja;
 }
 
-function yaRegistrado(hoja, id) {
-  if (hoja.getLastRow() < 2) return false;
+/* Número de fila donde está ese test, o 0 si es nuevo. */
+function filaRegistrada(hoja, id) {
+  if (hoja.getLastRow() < 2) return 0;
   const col = ENCABEZADOS.indexOf("ID") + 1;
-  return !!hoja.getRange(2, col, hoja.getLastRow() - 1, 1)
+  const celda = hoja.getRange(2, col, hoja.getLastRow() - 1, 1)
     .createTextFinder(String(id)).matchEntireCell(true).findNext();
+  return celda ? celda.getRow() : 0;
 }
 
 function construirFila(d) {
@@ -285,7 +309,7 @@ function mensajeInforme(d, paraRepresentante) {
   ].join("\n");
 }
 
-function enviarCorreo(d) {
+function enviarCorreo(d, esActualizacion) {
   const libro = SpreadsheetApp.getActiveSpreadsheet();
   const esc = function (v) {
     return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -299,8 +323,8 @@ function enviarCorreo(d) {
   };
 
   let tabla = filaTabla("Nombre", d.nombre) +
-    filaTabla("Celular estudiante", d.telefono) +
-    filaTabla("Celular representante", d.telefonoRep) +
+    filaTabla("Celular estudiante", d.telefono || "SIN CELULAR") +
+    filaTabla("Celular representante", d.telefonoRep || "SIN CELULAR") +
     filaTabla("Colegio", d.colegio || "No indicado") +
     filaTabla("Curso", d.curso || "No indicado") +
     filaTabla("Código Holland", d.codigo + " (" + d.areasPrincipales + ")");
@@ -313,14 +337,20 @@ function enviarCorreo(d) {
 
   const html =
     '<div style="font-family:Arial,sans-serif;color:#3B4660;max-width:640px">' +
-    '<h2 style="color:#0B1F4B;margin:0 0 4px">Nuevo resultado del Test Vocacional</h2>' +
+    '<h2 style="color:#0B1F4B;margin:0 0 4px">' + (esActualizacion ? "Celular agregado a un resultado del Test Vocacional" : "Nuevo resultado del Test Vocacional") + "</h2>" +
     '<p style="margin:0 0 12px">Preuniversitario Equinoccio</p>' +
     '<table style="border-collapse:collapse;width:100%;font-size:14px">' + tabla + "</table>" +
-    '<p style="margin:16px 0 4px"><strong>Enviar el informe por WhatsApp:</strong></p>' +
-    boton(enlaceWhatsApp(d.telefono, mensajeInforme(d, false)), "📱 Al estudiante") +
-    boton(enlaceWhatsApp(d.telefonoRep, mensajeInforme(d, true)), "👨‍👩‍👧 Al representante") +
+    (d.telefono || d.telefonoRep ? '<p style="margin:16px 0 4px"><strong>Enviar el informe por WhatsApp:</strong></p>' : "") +
+    (d.telefono ? boton(enlaceWhatsApp(d.telefono, mensajeInforme(d, false)), "📱 Al estudiante") : "") +
+    (d.telefonoRep ? boton(enlaceWhatsApp(d.telefonoRep, mensajeInforme(d, true)), "👨‍👩‍👧 Al representante") : "") +
     '<p style="margin:16px 0 0"><a href="' + esc(libro.getUrl()) + '">Abrir la hoja con todos los resultados</a></p>' +
     "</div>";
+
+  let marca = "";
+  if (!d.telefono && !d.telefonoRep) marca = " · SIN CELULAR";
+  else if (!d.telefono) marca = " · SIN CELULAR DEL ESTUDIANTE";
+  else if (!d.telefonoRep) marca = " · SIN CELULAR DEL REPRESENTANTE";
+  if (esActualizacion) marca += " · CELULAR AGREGADO";
 
   // Si el PDF fallara, el correo sale igual, con un aviso y sin adjunto.
   let adjuntos = [], notaPdf = "📎 El informe del estudiante va adjunto en PDF.";
@@ -333,7 +363,7 @@ function enviarCorreo(d) {
 
   MailApp.sendEmail({
     to: CORREO_AVISO,
-    subject: "Test Vocacional · " + texto(d.nombre) + " · " + texto(d.codigo),
+    subject: "Test Vocacional · " + texto(d.nombre) + " · " + texto(d.codigo) + marca,
     htmlBody: '<p style="font-family:Arial,sans-serif;color:#0B1F4B;font-weight:bold">' + notaPdf + "</p>" + html,
     name: "Test Vocacional Equinoccio",
     attachments: adjuntos
